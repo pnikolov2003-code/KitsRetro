@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders</title>
+    <link rel="stylesheet" type="text/css" href="/css/background.css">
+    <link rel="stylesheet" type="text/css" href="/css/home.css">
+    <link rel="stylesheet" type="text/css" href="/css/orders.css">
+</head>
+<body>
+
+<!-- Включване на хедъра -->
+<div th:replace="~{fragments/header.html}"></div>
+
+<main>
+    <h1>My Orders</h1>
+
+    <section id="order-history">
+        <h2>Order History</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.id}"></td>
+                <td th:text="${order.totalPrice} + ' $'"></td>
+                <td th:text="${order.status}"></td>
+                <td th:text="${#temporals.format(order.createdAt, 'dd-MM-yyyy HH:mm')}"></td>
+                <td>
+                    <a th:href="@{/orders/details/{orderId}(orderId=${order.id})}" class="btn">View Details</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <p th:if="${#lists.isEmpty(orders)}">You have no orders yet.</p>
+    </section>
+
+</main>
+<footer>&copy 2025 Retro Club Kit. All Rights Reserved.</footer>
+<script th:src="@{/js/counter.js}"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* ====== Page Styling ====== */
+body {
+    margin: 0;
+    background-size: cover;
+    background: radial-gradient(circle at 90% top,
+    #2b572a 0%,
+    #264e27 10%,
+    #224622 20%,
+    #1d3d1e 30%,
+    #193419 40%,
+    #152c16 50%,
+    #112311 60%,
+    #0d1a0d 70%,
+    #081108 80%,
+    #040904 90%,
+    #000000 100%) no-repeat fixed;
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Осигурява, че контейнерът ще заеме поне височината на екрана */
+}
+
+/* Основен контейнер за съдържание */
+.main-content {
+    flex: 1; /* Оставя футъра да бъде на дъното, независимо от съдържанието */
+}
+
+/* ====== Footer Styling ====== */
+footer {
+    text-align: center; /* Центрира текста вътре във футъра */
+    width: 100%; /* Задава ширината на футъра, за да покрие цялата страница */
+    color: #fff; /* Задава цвета на текста */
+    padding: 10px 0; /* Добавя вертикално вътрешно отстояние */
+    font-size: 20px; /* Размер на текста */
+    font-family: 'Poppins', sans-serif; /* Шрифт */
+    margin-top: auto; /* Това поставя футъра винаги в долната част */
+}
